@@ -1,0 +1,212 @@
+dialog {
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  width: min(500px, 95vw);
+  max-width: 100%;
+  max-height: 92dvh;
+  box-shadow: 0 20px 75px #06163133;
+  border-radius: 14px;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #071d3e63;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.modalBody header,
+.itemHead,
+dialog footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modalBody header {
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+h2 {
+  font-size: 18px;
+}
+h3 {
+  font-size: 15px;
+  margin-top: 22px;
+}
+.modalContent {
+  padding: 20px 24px 24px;
+}
+.itemHead {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+dl,
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+dl div,
+.two label {
+  min-width: 0;
+}
+dt {
+  font-size: 12px;
+  color: var(--faint);
+}
+dd {
+  margin: 3px 0 0;
+  overflow-wrap: anywhere;
+}
+.field {
+  font-size: 13px;
+  font-weight: 500;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+.field input,
+.field select {
+  display: block;
+  width: 100%;
+  height: 42px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.two .field {
+  margin: 0;
+}
+.hint {
+  font-size: 13px;
+  margin: 0 0 16px;
+  color: #546b85;
+}
+.buttons {
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+.buttons button {
+  font-size: 13px;
+  padding: 0 11px;
+}
+.wide {
+  width: 100%;
+}
+.results button {
+  height: auto;
+  gap: 14px;
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  justify-content: space-between;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+.results .identity {
+  flex-shrink: 0;
+}
+dialog footer {
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.paper {
+  display: grid;
+  place-items: center;
+  padding: 18px 0;
+  background: var(--bg);
+  border-radius: 7px;
+  margin-bottom: 14px;
+}
+.label {
+  display: flex;
+  align-items: center;
+  width: 60mm;
+  height: 40mm;
+  background: white;
+  color: #000;
+  padding: 2mm 3mm 2mm 1mm;
+  gap: 1mm;
+  font:
+    8pt/1.32 Arial,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.label svg {
+  width: 24mm;
+  height: 24mm;
+}
+.label span,
+.label b,
+.label strong {
+  display: block;
+}
+.label strong {
+  font-size: 10pt;
+}
+.label b {
+  margin-top: 1mm;
+  font-size: 7.5pt;
+  letter-spacing: 0.1px;
+}
+@media (max-width: 700px) {
+  .modalContent,
+  .modalBody header {
+    padding: 14px 16px;
+  }
+  dialog button,
+  .field input,
+  .field select {
+    min-height: 44px;
+  }
+  .field input,
+  .field select {
+    font-size: 16px;
+  }
+}
+.longRef {
+  font-size: 7.2pt;
+  line-height: 1.2;
+}
+@media print {
+  @page {
+    size: 60mm 40mm;
+    margin: 0;
+  }
+  body:has(dialog[open] .paper) .shell > :not(dialog),
+  .modalBody > header,
+  .modalContent > :not(form, .paper),
+  .modalContent form > :not(.paper) {
+    display: none !important;
+  }
+  html:has(dialog[open] .paper),
+  body:has(dialog[open] .paper),
+  body:has(dialog[open] .paper) :is(.shell, dialog, .modalBody, .modalContent, .paper) {
+    position: static !important;
+    display: block !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 60mm !important;
+    height: 40mm !important;
+    background: white !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+  }
+  dialog::backdrop {
+    display: none;
+    background: transparent;
+  }
+}

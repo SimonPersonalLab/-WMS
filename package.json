@@ -1,0 +1,36 @@
+{
+  "name": "lancang-wms-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build --base=./",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:e2e": "npm run build && playwright test",
+    "format": "prettier --write web shared tests *.ts",
+    "check": "prettier --check web shared tests *.ts && npm run build"
+  },
+  "dependencies": {
+    "lucide-react": "^0.577.0",
+    "qrcode.react": "4.2.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.1",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "prettier": "^3.8.1",
+    "typescript": "5.9.3",
+    "vite": "^7.3.1",
+    "jsqr": "^1.4.0",
+    "pngjs": "7.0.0",
+    "@types/pngjs": "^6.0.5"
+  }
+}
