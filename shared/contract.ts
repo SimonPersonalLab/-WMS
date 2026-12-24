@@ -72,6 +72,15 @@ export interface EventRow {
   note: string
   before_json: string | null
   after_json: string
+  facts?: {
+    sku: string
+    ref: string
+    before: number
+    after: number
+    document?: string
+    actual?: number
+    reason?: string
+  }
 }
 export interface Snapshot {
   mode: 'demo' | 'kes'

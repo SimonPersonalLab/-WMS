@@ -7,9 +7,13 @@ import type { Snapshot, Command, Receipt } from '../../shared/contract'
 import { tasks, matches } from '../model'
 import type { View, Show, Modal, Row, Task } from '../model'
 import { Identity, Badge, History } from '../ui/Stock'
-import { submit } from '../api'
+import { api } from '../api'
+import { SessionExpired } from '../http'
+import type { Session } from '../../shared/access'
 
 type Props = {
+  session: Session
+  expired: () => void
   modal: Modal
   scope: string
   data: Snapshot
@@ -18,7 +22,7 @@ type Props = {
   close: () => void
   done: (r: Receipt, task: Task) => Promise<void>
 }
-function Lookup({ v, show, data }: { v: View; show: Show; data: Snapshot }) {
+function Lookup({ v, show, data, local }: { local: boolean; v: View; show: Show; data: Snapshot }) {
   const [q, set] = useState(''),
     [err, error] = useState('')
   const rows = q.trim() ? v.all.filter((r) => matches(r, q)) : []
@@ -35,7 +39,7 @@ function Lookup({ v, show, data }: { v: View; show: Show; data: Snapshot }) {
     <>
       <form onSubmit={lookup}>
         <label className="field">
-          全站查询
+          {local ? '本仓查询' : '全站查询'}
           <input
             autoFocus
             required
@@ -48,7 +52,7 @@ function Lookup({ v, show, data }: { v: View; show: Show; data: Snapshot }) {
             placeholder="扫描实物码、库位码，或输入物资编码"
           />
         </label>
-        <p className="hint">扫描后按回车查询。可试用 LW-000001 或 A-01-01。</p>
+        <p className="hint">扫描后按回车查询。{v.onsite[0] && '可试用 ' + v.onsite[0].tag + '。'}</p>
         {err && <p role="alert">{err}</p>}
         <button className="primary wide">
           <ScanLine size={17} />
@@ -86,8 +90,12 @@ function Detail({ r, data, show, scope }: { r: Row; data: Snapshot; show: Show; 
           库位: r.bin ?? '—',
           来源单据: r.source,
           有效期: r.expiry ?? '—',
-          同仓可用: r.left + ' ' + r.item.unit,
-          安全库存: r.min ?? '未设置',
+          ...(r.dest && r.dest === scope
+            ? {}
+            : {
+                同仓可用: r.left + ' ' + r.item.unit,
+                安全库存: r.min ?? '未设置',
+              }),
         }).map(([k, v]) => (
           <div key={k}>
             <dt>{k}</dt>
@@ -139,7 +147,17 @@ function values(form: HTMLFormElement, task: Task, r?: Row): Command {
     throw new Error('请检查必填项、整件数量和日期。编码仅限 40 位字母、数字和 # . _ / -')
   return parsed.data
 }
-export function Dialog({ modal: { task, id }, scope, data, view, show, close, done }: Props) {
+export function Dialog({
+  session,
+  expired,
+  modal: { task, id },
+  scope,
+  data,
+  view,
+  show,
+  close,
+  done,
+}: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [busy, setBusy] = useState(false),
     [error, setError] = useState('')
@@ -171,10 +189,11 @@ export function Dialog({ modal: { task, id }, scope, data, view, show, close, do
       if ('version' in c && version.current) c.version = version.current
       const payload = JSON.stringify(c)
       if (previous.current.payload !== payload) previous.current = { payload, key: crypto.randomUUID() }
-      const result = await submit(c, previous.current.key)
+      const result = await api.submit(session, c, previous.current.key)
       if (task === 'print') window.print()
       await done(result, task)
     } catch (err) {
+      if (err instanceof SessionExpired) return expired()
       setError(
         err instanceof Error && !(err instanceof TypeError || err instanceof DOMException)
           ? err.message
@@ -211,7 +230,9 @@ export function Dialog({ modal: { task, id }, scope, data, view, show, close, do
             </div>
           )}
           {task === 'scan' ? (
-            <Lookup v={view} data={data} show={show} />
+            <Lookup local={!!session.warehouse} v={view} data={data} show={show} />
+          ) : task !== 'location' && task !== 'receive' && !r ? (
+            <p className="hint">此标签已不在当前管理范围内，请核对调拨流水。</p>
           ) : task === 'detail' && r ? (
             <Detail r={r} data={data} show={show} scope={scope} />
           ) : task === 'location' ? (
@@ -238,7 +259,19 @@ export function Dialog({ modal: { task, id }, scope, data, view, show, close, do
           ) : (
             task !== 'detail' && (
               <form onSubmit={save} onKeyDown={enter}>
-                <Fields data={data} r={r} scope={scope} task={task} />
+                <Fields
+                  data={
+                    session.warehouse && task !== 'transfer'
+                      ? {
+                          ...data,
+                          warehouses: data.warehouses.filter((w) => w.id === session.warehouse),
+                        }
+                      : data
+                  }
+                  r={r}
+                  scope={scope}
+                  task={task}
+                />
                 {error && <p role="alert">{error}</p>}
                 <footer>
                   <button type="button" disabled={busy} onClick={close}>

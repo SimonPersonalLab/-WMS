@@ -1,18 +1,29 @@
-import type { Snapshot, Command, Receipt } from '../shared/contract.ts'
-async function json<T>(path: string, options?: RequestInit): Promise<T> {
-  const res = await fetch('/api/v1/' + path, { signal: AbortSignal.timeout(12000), ...options })
-  const body = await res.json()
-  if (!res.ok) throw new Error(body.message || '服务暂不可用')
-  return body
-}
-const useApi = import.meta.env.VITE_USE_API === 'true'
-export const load = async (): Promise<Snapshot> =>
-  useApi ? json<Snapshot>('snapshot') : (await import('./demo')).loadDemo()
-export const submit = async (data: Command, key: string): Promise<Receipt> =>
-  !useApi
-    ? (await import('./demo')).submitDemo(data, key)
-    : json<Receipt>('commands', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key, data }),
-      })
+import { demoAccount, permitted, restrict, roleName } from '../shared/access'
+import { http, invalidAccount } from './http'
+
+export const api: typeof http =
+  import.meta.env.VITE_USE_API === 'true'
+    ? http
+    : {
+        async directory() {
+          return { demo: true, warehouses: (await import('./demo')).loadDemo().warehouses }
+        },
+        async login(input) {
+          const expected = demoAccount(input.warehouse)
+          if (expected.account !== input.account || expected.password !== input.password)
+            throw new Error(invalidAccount)
+          return { token: crypto.randomUUID(), warehouse: input.warehouse }
+        },
+        async logout() {},
+        async load({ warehouse }) {
+          const data = (await import('./demo')).loadDemo()
+          data.actor = roleName(warehouse)
+          return restrict(data, warehouse)
+        },
+        async submit({ warehouse }, input, key) {
+          const { loadDemo, submitDemo } = await import('./demo')
+          const row = 'tag' in input ? loadDemo().stock.find((s) => s.tag === input.tag) : undefined
+          if (!permitted(warehouse, input, row)) throw new Error('当前账号无权操作此仓库的物资')
+          return submitDemo(input, key, roleName(warehouse) + ' / ' + demoAccount(warehouse).account)
+        },
+      }

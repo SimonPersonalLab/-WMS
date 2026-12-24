@@ -1,0 +1,329 @@
+.entrance {
+  --gutter: clamp(30px, 6vw, 140px);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-inline: var(--gutter);
+  background:
+    linear-gradient(90deg, #04193655, transparent 65%),
+    var(--dam-view) center center / cover #062957;
+  color: white;
+}
+.entrance > header {
+  display: flex;
+  align-items: center;
+  padding-block: clamp(22px, 4.5vh, 60px);
+}
+.entrance .brand {
+  padding: 0;
+  font-size: 27px;
+  gap: 12px;
+}
+.entrance .stationMark {
+  width: 56px;
+  height: 56px;
+}
+.entrance .brand b {
+  font-size: 16px;
+}
+.entrance > header > span {
+  border-left: 1px solid #ffffff59;
+  margin-left: 22px;
+  padding-left: 22px;
+  color: #e3f1ff;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+.station {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-shadow: 0 1px 5px #04275f;
+}
+.entrance main {
+  align-self: center;
+  justify-self: start;
+  margin: 0;
+  padding: 42px 0 clamp(90px, 16vh, 230px) 2.3vw;
+  text-shadow: 0 2px 24px #00183e59;
+}
+.entrance h1 {
+  font-size: clamp(48px, 5.25vw, 104px);
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+.entrance main p {
+  color: #dfedff;
+  margin: clamp(18px, 3vh, 32px) 0 0;
+  font-size: clamp(16px, 1.34vw, 23px);
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+}
+.entrance main button {
+  margin-top: clamp(30px, 5vh, 56px);
+  height: 56px;
+  width: 184px;
+  color: #112f52;
+  background: var(--sunset);
+  font-weight: 650;
+  font-size: 18px;
+  border-radius: 10px;
+  border: 0;
+  gap: 14px;
+  box-shadow: 0 5px 20px #0015353b;
+}
+.entrance main button:hover {
+  background: #ffd39e;
+  color: var(--nav);
+}
+.entrance main button:focus-visible {
+  outline-color: white;
+  outline-offset: 6px;
+}
+.loginBox {
+  width: min(440px, calc(100vw - 28px));
+  border-radius: 18px;
+}
+.loginBox::backdrop {
+  background: #0216338c;
+  backdrop-filter: blur(6px);
+}
+.loginBox form {
+  padding: 28px 32px;
+}
+.loginBox header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: -28px -32px 20px;
+  padding: 22px 22px 22px 32px;
+  color: white;
+  background:
+    linear-gradient(90deg, var(--nav), #062754b5 30%, transparent 75%, #05275473),
+    var(--dam-view) center 36% / cover var(--nav);
+}
+.loginBox header .iconBtn {
+  color: white;
+  background: #05265385;
+  border-radius: 50%;
+}
+.loginBox header .iconBtn:hover {
+  background: var(--nav);
+}
+.loginBox h2 {
+  font-size: 23px;
+}
+.loginBox fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.loginBox legend {
+  font-size: 13px;
+  color: #536983;
+  padding: 0;
+}
+.rolePicker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 9px 0 20px;
+}
+.rolePicker button {
+  padding: 14px 16px;
+  height: auto;
+  position: relative;
+  display: grid;
+  justify-content: start;
+  text-align: left;
+  gap: 3px;
+  color: var(--ink);
+}
+.rolePicker button > svg:first-child {
+  margin-bottom: 5px;
+  color: #58708e;
+}
+.rolePicker button[aria-pressed='true'] {
+  background: #ebf5fc;
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 0.5px var(--blue);
+}
+.rolePicker button[aria-pressed='true'] :is(b, svg) {
+  color: var(--blue);
+}
+.rolePicker .picked {
+  position: absolute;
+  top: 13px;
+  right: 12px;
+}
+.rolePicker small {
+  font-weight: 400;
+  color: #526983;
+}
+.withIcon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.withIcon input {
+  padding-inline: 40px;
+}
+.withIcon > svg {
+  position: absolute;
+  left: 13px;
+  color: #71869e;
+}
+.withIcon button {
+  position: absolute;
+  right: 6px;
+}
+.loginBox .primary {
+  height: 46px;
+  font-size: 16px;
+  margin-top: 6px;
+}
+.demoNote {
+  color: #536983;
+  text-align: center;
+  font-size: 13px;
+  margin-top: 14px;
+}
+@media (max-aspect-ratio: 6/5) {
+  .entrance {
+    background-position: 58% center;
+  }
+  .entrance main {
+    padding-left: 0;
+  }
+  .entrance main p {
+    max-width: 22em;
+  }
+  .entrance main p {
+    text-wrap: balance;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  .entrance {
+    --gutter: 7vw;
+    background:
+      linear-gradient(#072554 0%, #07316c 18%, #07316cfa 29%, #07316c00 54%),
+      var(--dam-view) 77% bottom / auto 69% no-repeat #07316c;
+  }
+  .entrance > header {
+    padding-block: 26px;
+  }
+  .entrance .brand {
+    font-size: 20px;
+    gap: 8px;
+  }
+  .entrance .stationMark {
+    width: 36px;
+    height: 36px;
+  }
+  .entrance .brand b {
+    font-size: 15px;
+  }
+  .station {
+    display: none;
+  }
+  .entrance > header > span {
+    font-size: 13px;
+    letter-spacing: 0;
+    margin-left: 14px;
+    padding-left: 14px;
+  }
+  .entrance main {
+    align-self: start;
+    padding: clamp(20px, 5vh, 80px) 0 46svh;
+  }
+  .entrance h1 {
+    font-size: clamp(36px, 10vw, 66px);
+    line-height: 1.28;
+  }
+  .entrance main p {
+    font-size: clamp(14px, 3.7vw, 20px);
+    margin-top: 15px;
+    line-height: 1.75;
+    max-width: 22em;
+  }
+  .entrance main button {
+    width: 144px;
+    height: 46px;
+    font-size: 16px;
+    margin-top: 24px;
+  }
+}
+@media (max-width: 520px) {
+  .loginBox form {
+    padding: 16px 20px 22px;
+  }
+  .loginBox header {
+    margin: -16px -20px 14px;
+    padding: 10px 11px 10px 20px;
+  }
+  .rolePicker {
+    gap: 8px;
+  }
+  .rolePicker button {
+    padding: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .entrance {
+    --gutter: 6vw;
+  }
+  .entrance > header > span {
+    margin-left: 9px;
+    padding-left: 9px;
+    font-size: 12px;
+  }
+  .entrance main p {
+    letter-spacing: 0;
+    font-size: 13px;
+  }
+}
+@media (max-height: 660px) and (orientation: portrait) {
+  .entrance {
+    background-size:
+      auto,
+      auto 62%;
+  }
+  .entrance > header {
+    padding-block: 18px;
+  }
+  .entrance main {
+    padding-block: 14px 42svh;
+  }
+  .entrance main button {
+    margin-top: 16px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .entrance > header {
+    padding-block: 12px;
+  }
+  .entrance main {
+    padding: 12px 0 32px;
+  }
+  .entrance h1 {
+    font-size: 32px;
+  }
+  .entrance main p {
+    margin-top: 10px;
+    font-size: 14px;
+    max-width: 20em;
+  }
+  .entrance main button {
+    height: 44px;
+    margin-top: 20px;
+    width: 136px;
+    font-size: 16px;
+  }
+}

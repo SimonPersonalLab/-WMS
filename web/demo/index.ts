@@ -1,10 +1,13 @@
+import { withFacts } from '../../shared/eventFacts'
 import { timeInChina, validity, command, actions } from '../../shared/contract'
 import type { Command, Receipt, Stock } from '../../shared/contract'
 import { project, tasks } from '../model'
+import { demoHistory } from '../../shared/demoHistory'
 import { fixtures } from './fixtures'
 
 // In-memory front-end interaction demo. Production authorization and inventory logic belong on the API.
 const data = fixtures()
+data.events = data.events.map((e) => withFacts(e))
 const receipts = new Map<string, { receipt: Receipt; body: string }>()
 const newTag = () => 'LW-' + crypto.randomUUID().slice(0, 8).toUpperCase()
 export function loadDemo() {
@@ -15,16 +18,16 @@ export function loadDemo() {
 function check(test: unknown, message: string): asserts test {
   if (!test) throw new Error(message)
 }
-export function submitDemo(input: Command, key: string): Receipt {
+export function submitDemo(input: Command, key: string, actor: string, now = new Date()): Receipt {
   const c = command.parse(input)
-  const body = JSON.stringify(c)
+  const body = JSON.stringify({ c, actor })
   const previous = receipts.get(key)
   if (previous) {
     check(body === previous.body, '请求号已被使用')
     return { ...previous.receipt, replay: true }
   }
   const before = 'tag' in c ? data.stock.find((r) => r.tag === c.tag) : undefined
-  const at = timeInChina(new Date())
+  const at = timeInChina(now)
   let r: Stock
   let split: Stock | undefined
   let note: string = actions[c.action]
@@ -117,20 +120,29 @@ export function submitDemo(input: Command, key: string): Receipt {
   if (before) data.stock[data.stock.indexOf(before)] = r
   else data.stock.unshift(r)
   if (split) data.stock.unshift(split)
-  data.events.unshift({
-    id: key,
-    action: c.action,
-    actor: data.actor,
-    at,
-    tag: r.tag,
-    related: split?.tag ?? null,
-    warehouse: before?.warehouse ?? r.warehouse,
-    destination: r.dest ?? before?.dest ?? null,
-    note,
-    before_json: before ? JSON.stringify(before) : null,
-    after_json: JSON.stringify(r),
-  })
+  data.events.unshift(
+    withFacts(
+      {
+        id: key,
+        action: c.action,
+        actor,
+        at,
+        tag: r.tag,
+        related: split?.tag ?? null,
+        warehouse: before?.warehouse ?? r.warehouse,
+        destination: r.dest ?? before?.dest ?? null,
+        note,
+        before_json: before ? JSON.stringify(before) : null,
+        after_json: JSON.stringify(r),
+      },
+      c,
+    ),
+  )
   const receipt = { id: key, tag: split?.tag ?? r.tag, replay: false }
   receipts.set(key, { receipt, body })
   return receipt
+}
+
+for (const { at, command } of demoHistory(data)) {
+  submitDemo(command, crypto.randomUUID(), '演示数据', at)
 }

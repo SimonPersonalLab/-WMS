@@ -1,0 +1,726 @@
+.reportPage {
+  --gutter: clamp(18px, 2.2vw, 40px);
+  --rule: 1px solid var(--line);
+}
+.rpTabs,
+.reportPaper,
+.reportPage > .periodControls {
+  background: white;
+  box-shadow: 0 3px 13px #092d5a09;
+}
+.rpTabs {
+  display: flex;
+  padding-inline: 12px;
+  overflow: auto;
+  scrollbar-width: thin;
+  border-bottom: var(--rule);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.rpTabs button {
+  flex: 1;
+  height: 54px;
+  border: none;
+  border-radius: 0;
+  font-weight: 550;
+  color: #465e77;
+}
+.rpTabs button[aria-pressed='true'] {
+  color: var(--blue);
+  background: linear-gradient(white, #edf6ff);
+  box-shadow: inset 0 -3px var(--blue);
+  font-weight: 650;
+}
+.reportPaper {
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 24px var(--gutter) 22px;
+}
+.rpHeader,
+.rpSection,
+.rpSection button,
+.rpHeader :is(p, span),
+.rpFootnote,
+.rpItem,
+.rpTools,
+.rpTools label,
+.periodControls,
+.periodControls div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rpHeader,
+.rpFootnote,
+.rpTools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.rpHeader h2 {
+  font-size: 21px;
+  letter-spacing: 0.04em;
+}
+.rpHeader p,
+.rpHeader span {
+  color: #516a82;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.rpHeader small {
+  text-align: right;
+  margin-top: 4px;
+}
+.rpHighlights {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: var(--rule);
+  border-radius: 10px;
+  background: #f6fafd;
+  margin-top: 18px;
+  overflow: hidden;
+}
+.rpHighlights button {
+  display: block;
+  height: auto;
+  padding: 16px 22px;
+  background: none;
+  border: none;
+  border-radius: 0;
+  text-align: left;
+  font-size: 13px;
+}
+.rpHighlights button:hover {
+  background: #e9f4fb;
+}
+.rpHighlights button + button {
+  border-left: var(--rule);
+}
+.rpHighlights span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 550;
+  font-size: 14px;
+}
+.rpHighlights svg {
+  width: 16px;
+  height: 16px;
+  color: #6986a4;
+}
+.rpHighlights strong {
+  color: var(--blue);
+  font-size: 30px;
+  font-weight: 640;
+  line-height: 1.55;
+}
+.rpHighlights button:nth-child(2) strong {
+  color: var(--river);
+}
+.rpHighlights button:nth-child(3) strong,
+.rpWarn {
+  color: var(--amber);
+  font-weight: 650;
+}
+.rpHighlights button:nth-child(4) strong,
+.rpRisk {
+  color: #b13532 !important;
+  font-weight: 650;
+}
+.rpSection {
+  margin: 22px 0 12px;
+  color: var(--blue);
+}
+.rpSection h3 {
+  font-size: 16px;
+  margin: 0;
+  color: var(--ink);
+}
+.rpSection :is(button, span) {
+  margin-left: auto;
+  font-size: 13px;
+  gap: 3px;
+}
+.rpSection span,
+.rpFootnote,
+.rpTools {
+  font-size: 12px;
+  color: var(--faint);
+}
+.rpFootnote {
+  margin-top: 10px;
+}
+.rpFocus {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+  margin-top: 20px;
+  border-top: var(--rule);
+}
+.rpFocus section + section {
+  border-left: var(--rule);
+  padding-left: var(--gutter);
+}
+.rpFocus .rpSection {
+  margin: 17px 0 7px;
+}
+.rpFocus small {
+  margin: 10px 0;
+}
+.rpItem {
+  min-height: 38px;
+  font-size: 13px;
+  border-bottom: 1px dashed var(--line);
+}
+.rpItem strong {
+  font-weight: 550;
+  min-width: 32%;
+}
+.rpItem span {
+  color: #526a80;
+}
+.rpItem b {
+  margin-left: auto;
+  color: var(--amber);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rpFlow,
+.rpNote {
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--river);
+  background: #f0f8f9;
+  font-size: 13px;
+  color: #315669;
+  line-height: 1.7;
+}
+.rpFlow b {
+  color: var(--river);
+}
+.rpNote {
+  margin: 12px 0 16px;
+}
+.rpPrintHeader,
+.rpSign {
+  display: none;
+}
+.rpCredits {
+  color: var(--faint);
+  font-size: 12px;
+  margin: 14px 4px;
+}
+.rpCredits summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.rpCredits p {
+  margin-top: 8px;
+}
+.rpCredits pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rpTools {
+  margin: 20px 0 10px;
+}
+.rpTools label {
+  position: relative;
+  width: min(315px, 100%);
+}
+.rpTools svg {
+  position: absolute;
+  left: 11px;
+}
+.rpTools input {
+  width: 100%;
+  padding-left: 34px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.periodControls {
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+}
+.reportPage > .periodControls {
+  padding: 12px var(--gutter);
+  border-bottom: var(--rule);
+}
+.periodControls > div:first-child {
+  gap: 0;
+}
+.periodControls :is(button, input, select) {
+  height: 35px;
+  padding-inline: 10px;
+}
+.periodControls button {
+  border-radius: 0;
+  margin-right: -1px;
+}
+.periodControls button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.periodControls button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.periodControls button[aria-pressed='true'] {
+  color: var(--blue);
+  background: #eef6ff;
+  border-color: #83b0da;
+  position: relative;
+}
+.periodControls select {
+  margin-left: auto;
+}
+.rpDialog .periodControls {
+  margin: 12px 0 20px;
+}
+.rpDialog select {
+  margin: 0;
+}
+.rpDialog small {
+  margin-top: 4px;
+}
+.rpDialog p:not([role='alert']) {
+  margin-top: 5px;
+  color: #4f6980;
+  font-size: 13px;
+}
+.reportPage [role='alert'] {
+  background: #fff4ed;
+  color: #932e0d;
+  padding: 14px;
+}
+.reportScroll {
+  overflow: auto;
+  max-height: 61vh;
+  scrollbar-width: thin;
+}
+.rpOverview .reportScroll {
+  max-height: none;
+}
+.reportTable {
+  display: table;
+}
+.reportTable thead {
+  display: table-header-group;
+}
+.reportTable tbody {
+  display: table-row-group;
+}
+.reportTable tbody tr {
+  display: table-row;
+  cursor: default;
+  position: static;
+}
+.reportTable tr :is(th, td):nth-child(n) {
+  display: table-cell;
+  height: 42px;
+  padding: 7px 13px;
+  border-bottom: 1px solid #e6eef5;
+  text-align: left;
+}
+.reportTable tr th:nth-child(n) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #eaf3fa;
+  color: #345b7d;
+  font-weight: 550;
+}
+.reportTable tbody tr:nth-child(even) {
+  background: #f8fbfd;
+}
+.reportTable tbody tr:hover {
+  background: #f1f8ff;
+}
+.sheet-overview tbody tr:last-child {
+  font-weight: 600;
+  background: #edf6fa;
+  color: var(--deep-blue);
+}
+.rpRatio {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.rpRatio i {
+  display: block;
+  background: #dce8ef;
+  width: 48%;
+  height: 6px;
+  border-radius: 4px;
+}
+.rpRatio b {
+  background: var(--river);
+  height: 100%;
+  display: block;
+  border-radius: 4px;
+}
+.noRecords {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--faint);
+}
+@media screen and (max-width: 1100px) {
+  .rpHighlights button {
+    padding: 14px;
+  }
+  .rpTabs button {
+    padding: 0 12px;
+  }
+  .rpFocus {
+    gap: 18px;
+  }
+  .rpFocus section + section {
+    padding-left: 18px;
+  }
+}
+@media screen and (max-width: 810px) {
+  .rpHighlights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rpHighlights button:nth-child(odd) {
+    border-left: none;
+  }
+  .rpHighlights button:nth-child(n + 3) {
+    border-top: var(--rule);
+  }
+  .rpFocus {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .rpFocus section + section {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .rpTabs {
+    padding-inline: 0;
+  }
+  .rpHeader small {
+    text-align: left;
+  }
+}
+@media screen and (max-width: 700px) {
+  .reportPage {
+    --gutter: 14px;
+  }
+  .reportLink span {
+    display: none;
+  }
+  .reportPage .heading {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .reportPage .heading .actions {
+    width: 100%;
+  }
+  .reportPage .actions button {
+    flex: 1;
+    padding: 0 4px;
+  }
+  .reportPage .sync {
+    border-radius: 6px;
+    background: #062754c9;
+    padding: 6px 9px;
+    color: white;
+    display: flex;
+    margin-left: auto;
+  }
+  .reportPaper {
+    padding-block: 15px;
+  }
+  .rpTabs {
+    flex-wrap: wrap;
+  }
+  .rpTabs button {
+    flex: 1 0 25%;
+    padding: 0;
+    height: 42px;
+    font-size: 13px;
+  }
+  .rpHeader {
+    gap: 0;
+  }
+  .rpHeader h2 {
+    font-size: 18px;
+  }
+  .rpHeader p,
+  .rpHeader span {
+    font-size: 12px;
+  }
+  .rpSection h3 {
+    font-size: 15px;
+  }
+  .rpSection span {
+    font-size: 11px;
+  }
+  .rpHighlights {
+    margin-top: 12px;
+  }
+  .rpHighlights strong {
+    font-size: 24px;
+  }
+  .rpHighlights button {
+    padding: 10px;
+  }
+  .rpHighlights small {
+    font-size: 11px;
+    white-space: normal;
+  }
+  .periodControls div {
+    max-width: 100%;
+  }
+  .periodControls input {
+    width: calc(50% - 15px);
+    padding: 0 4px;
+  }
+  .periodControls select {
+    margin: 0;
+  }
+  .rpItem {
+    font-size: 12px;
+  }
+  .rpDialog .modalContent {
+    padding: 18px 14px;
+  }
+  .rpNote {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+}
+@media screen and (max-width: 370px) {
+  .reportPage .actions svg {
+    display: none;
+  }
+  .rpHighlights button {
+    padding: 8px;
+  }
+  .rpHighlights span {
+    font-size: 12px;
+  }
+  .rpItem strong {
+    min-width: 0;
+  }
+}
+@media screen and (max-width: 810px) {
+  .reportScroll {
+    background: linear-gradient(to left, #dceaf5, transparent 12px) right/12px 100% no-repeat;
+  }
+  .reportTable tr :is(th, td):nth-child(n) {
+    padding-inline: 9px;
+  }
+  .reportTable:not(.sheet-activity) tr :is(th, td):first-child {
+    position: sticky;
+    left: 0;
+    background: #f3f8fc;
+    box-shadow: 1px 0 #dfeaf2;
+  }
+  .reportTable:not(.sheet-activity) tr th:first-child {
+    z-index: 2;
+    background: #e6f1f9;
+  }
+  .rpTools span::after,
+  .rpOverview .rpSection:first-of-type span::after {
+    content: ' · 左右滑动查看';
+  }
+}
+@media screen and (max-width: 700px) {
+  .rpOverview > .rpSection span {
+    font-size: 0;
+  }
+  .rpOverview > .rpSection span::after {
+    content: '左右滑动查看';
+    font-size: 11px;
+  }
+}
+/* InvenTree report base and stock location table, adapted from the MIT templates.
+   Named pages leave the existing 60 x 40 mm label printer unchanged. */
+@media print {
+  @page stockOverview {
+    size: A4 portrait;
+    margin: 14mm;
+    @bottom-left {
+      content: '澜仓 WMS   /   库存概览';
+      font-size: 9pt;
+      color: #526a80;
+    }
+    @bottom-right {
+      content: counter(page) ' / ' counter(pages);
+      font-size: 9pt;
+    }
+  }
+  @page stockDetail {
+    size: A4 landscape;
+    margin: 10mm 9mm 14mm;
+    @bottom-left {
+      content: '澜仓 WMS   /   库存报告';
+      font-size: 9pt;
+      color: #526a80;
+    }
+    @bottom-right {
+      content: counter(page) ' / ' counter(pages);
+      font-size: 9pt;
+    }
+  }
+  html:has(.rpOverview):not(:has(dialog[open])) {
+    page: stockOverview;
+  }
+  html:has(.rpDetail):not(:has(dialog[open])) {
+    page: stockDetail;
+  }
+  html:has(.reportPaper) {
+    background: white;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body:has(.reportPage)
+    :is(
+      aside,
+      .top,
+      .toast,
+      .shade,
+      .heading,
+      .rpTabs,
+      .periodControls,
+      .rpCredits,
+      .rpTools,
+      .rpSection button,
+      .rpHighlights svg
+    ) {
+    display: none !important;
+  }
+  body:has(.reportPage) :is(.shell, .workspace, main, .reportPage, .reportPaper) {
+    position: static;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    max-width: none;
+    box-shadow: none;
+  }
+  .rpPrintHeader {
+    display: table-row;
+  }
+  .rpDetail .reportTable tr.rpPrintHeader th:first-child {
+    background: #175593;
+    color: white;
+    font-size: 8pt;
+    padding: 4pt;
+  }
+  .rpHeader {
+    border-bottom: 2px solid #175593;
+    padding-bottom: 10px;
+  }
+  .rpHeader h2 {
+    font-size: 16pt;
+  }
+  .rpHeader p,
+  .rpHeader span {
+    font-size: 9pt;
+  }
+  .rpHighlights button {
+    padding: 10px;
+  }
+  .rpHighlights strong {
+    font-size: 20pt;
+  }
+  .rpHighlights small {
+    font-size: 8pt;
+  }
+  .rpSection h3 {
+    font-size: 11pt;
+  }
+  .rpFocus {
+    gap: 12px;
+  }
+  .rpFocus section + section {
+    padding-left: 12px;
+  }
+  .rpItem {
+    font-size: 8.5pt;
+    min-height: 28px;
+  }
+  .rpNote,
+  .rpFlow {
+    font-size: 9pt;
+    margin: 10px 0;
+    padding: 6px 10px;
+  }
+  .reportScroll {
+    max-height: none;
+    overflow: visible;
+  }
+  .reportTable {
+    white-space: normal;
+    table-layout: auto;
+    border: 1px solid #d2e0eb;
+    border-collapse: collapse;
+    width: 100%;
+  }
+  .reportTable tr :is(th, td):nth-child(n) {
+    height: auto;
+    position: static;
+    border: 1px solid #d2e0eb;
+    font-size: 8.5pt;
+    padding: 5pt 3pt;
+    overflow-wrap: anywhere;
+  }
+  .rpDetail .reportTable tr :is(th, td):nth-child(n) {
+    font-size: 7.4pt;
+    padding: 1.45pt 2.5pt;
+  }
+  .reportTable tr th:nth-child(n) {
+    white-space: nowrap;
+  }
+  .rpDetail .reportTable tr th:nth-child(n) {
+    white-space: normal;
+    min-width: 3em;
+  }
+  .reportTable tr,
+  .rpFocus section,
+  .rpSection,
+  .rpItem,
+  .rpSign {
+    break-inside: avoid;
+  }
+  .rpSection {
+    break-after: avoid;
+  }
+  .rpSign {
+    display: block;
+    border-top: var(--rule);
+    padding-top: 16px;
+    text-align: center;
+    font-size: 9pt;
+    margin-top: 24px;
+  }
+  .rpDetail .reportScroll,
+  .rpDetail table,
+  .rpDetail tbody tr:last-child {
+    break-after: avoid;
+  }
+  .rpDetail:has(.rpPrintHeader) .rpHeader p,
+  .rpDetail:has(.rpPrintHeader) .rpHeader span {
+    display: none;
+  }
+  .rpDetail .rpSign {
+    break-before: avoid;
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+  .rpDetail .sheet-activity tr:not(.rpPrintHeader) :is(th, td):last-child {
+    width: 12%;
+    word-break: break-all;
+  }
+  .rpDetail
+    .sheet-activity
+    tr:not(.rpPrintHeader)
+    :is(th, td):is(:nth-child(2), :nth-child(3), :nth-child(9)) {
+    min-width: 6em;
+  }
+  .rpDetail .sheet-activity tr:not(.rpPrintHeader) th:nth-child(-n + 9) {
+    white-space: nowrap;
+  }
+
+  .rpRatio i {
+    display: none;
+  }
+}

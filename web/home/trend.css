@@ -1,0 +1,196 @@
+.movementTrend {
+  grid-column: 1/-1;
+}
+.movementTrend header,
+.trendTitle,
+.movementLegend,
+.movementLegend span,
+.trendPeriod,
+.movementTip span {
+  display: flex;
+  align-items: center;
+}
+.movementTrend header {
+  gap: 24px;
+}
+.trendTitle {
+  gap: 6px;
+}
+.trendTitle small {
+  padding-left: 12px;
+  margin-left: 4px;
+  border-left: 1px solid var(--line);
+}
+.trendHelp {
+  position: relative;
+}
+.trendHelp button {
+  width: 22px;
+  height: 26px;
+  color: #7689a3;
+}
+.trendHelp [role='tooltip'],
+.movementTip {
+  position: absolute;
+  z-index: 2;
+  background: #112b4bf5;
+  color: white;
+  padding: 10px 13px;
+  box-shadow: 0 5px 18px #19375726;
+  border-radius: 8px;
+  line-height: 1.75;
+  font-size: 12px;
+  pointer-events: none;
+}
+.trendHelp [role='tooltip'] {
+  left: -90px;
+  top: 100%;
+  white-space: nowrap;
+  display: none;
+}
+.trendHelp:is(:hover, :focus-within) [role='tooltip'] {
+  display: block;
+}
+.movementLegend {
+  margin-left: auto;
+  gap: 26px;
+  font-size: 13px;
+  color: #536983;
+  white-space: nowrap;
+}
+.movementLegend span {
+  gap: 6px;
+}
+.movementLegend b {
+  font-size: 17px;
+  color: var(--ink);
+  font-weight: 620;
+}
+.movementLegend i {
+  width: 22px;
+  height: 2.5px;
+  background: currentColor;
+  position: relative;
+  border-radius: 3px;
+  margin-right: 3px;
+}
+.movementLegend i:before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid currentColor;
+}
+.trendPeriod {
+  padding: 3px;
+  border-radius: 8px;
+  background: #f0f4fa;
+  gap: 2px;
+}
+.trendPeriod button {
+  color: #526980;
+  font-size: 13px;
+  height: 29px;
+  width: 68px;
+  background: none;
+  border-radius: 6px;
+}
+.trendPeriod button[aria-pressed='true'] {
+  background: white;
+  box-shadow: 0 1px 5px #27477720;
+  color: var(--blue);
+  font-weight: 600;
+}
+.trendPeriod button:hover {
+  color: var(--blue);
+}
+.movementPlot {
+  height: clamp(156px, 20vh, 228px);
+  position: relative;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+}
+.movementPlot:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+.movementPlot text {
+  fill: #607692;
+  font-size: 12px;
+}
+.noMovements {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #5e718b;
+  font-size: 13px;
+}
+.movementTip {
+  top: 8px;
+  width: 116px;
+}
+.movementTip strong {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.movementTip span {
+  gap: 6px;
+}
+.movementTip b {
+  margin-left: auto;
+  font-weight: 600;
+}
+.movementTip i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  filter: brightness(1.5);
+}
+@media (max-width: 700px) {
+  .dashboard .movementTrend header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    align-items: center;
+  }
+  .trendPeriod {
+    grid-area: 1/2;
+  }
+  .trendPeriod button {
+    width: 57px;
+    height: 38px;
+  }
+  .movementLegend {
+    grid-column: 1/-1;
+    margin-left: 0;
+    gap: 20px;
+  }
+  .trendTitle {
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .trendTitle small {
+    padding-left: 7px;
+    margin-left: 1px;
+  }
+  .movementPlot text {
+    font-size: 11px;
+  }
+  .movementPlot {
+    height: 164px;
+  }
+}
+@media (max-width: 390px) {
+  .trendTitle small {
+    display: none;
+  }
+}

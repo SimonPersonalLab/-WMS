@@ -2,7 +2,9 @@ import { states, validity, onSite, usable } from '../shared/contract.ts'
 import type { Stock, Snapshot, Material, Action } from '../shared/contract.ts'
 
 export const pages = {
+  home: '数字看板',
   ledger: '库存台账',
+  reports: '库存报告',
   alerts: '库存预警',
   bins: '库位查询',
   inbound: '收货上架',

@@ -1,58 +1,12 @@
 import { useId } from 'react'
+import stationMark from './lancang.svg?inline'
 
 export function Logo() {
-  return (
-    <svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true">
-      <path fill="#51d4fe" d="M3 12 20 2l17 10-7.5 4.5L20 11 10 17v9l-7 4Z" />
-      <path fill="#4098ff" d="m37 15-7 4v5L20 30 10 24 3 29l17 10 17-10Z" />
-      <path fill="#fff" d="m3 20 8-4c7-3 11 7 18 3l8-4v6l-8 4c-8 4-12-6-18-3l-8 4Z" />
-    </svg>
-  )
+  return <img className="stationMark" src={stationMark} width="44" height="44" alt="" />
 }
+
 export function Dam() {
-  return (
-    <svg viewBox="0 0 236 189" className="dam" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="water" x2="0" y2="1">
-          <stop stopColor="#2282c7" stopOpacity=".36" />
-          <stop offset="1" stopColor="#3984c6" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M0 94 52 62l15 6 39-41 19 5 14 21 32-31 14 2 27-23 24 14v99H0Z" fill="#163656" />
-      <path
-        d="m0 55 32 18 43-25 17 3 14-24 19 5 13 20 33-30 14 2 27-23 24 14M0 41l21 11 19-3 12 6 18-8 25-26 26 12M152 41l20-11 15 2 26-26"
-        stroke="#2b5075"
-      />
-      <path d="M0 32 39 61l16-1 46 30 50-28 12-1 45-31 28 12v82H0Z" fill="#1c4369" />
-      <path stroke="#33628e" d="M0 32 39 61l16-1 46 30 50-28 12-1 45-31 28 12" />
-      <path fill="url(#water)" d="M0 81h236v108H0Z" />
-      <g stroke="#457aa7" strokeWidth=".7">
-        <path d="M0 85h78m-70 4h37m97-3h70m-15-3h39M14 97h20m73 37h41m-80 22h33m15-9h39m-42 5h30m15-8h49M0 124h64M0 132h113m-37 9h26m44 21h44" />
-      </g>
-      <g fill="#18436a" stroke="#4987b5" strokeWidth=".9" strokeLinejoin="round">
-        <path d="M-8 87 52 73l184 12v28l-68 33-121-33-55 7Z" />
-        <path d="m-9 87 67-15 148 16-16 5L57 78l-66 15Z" />
-        <path d="m57 78 133 15 8 41-30 12-121-33Z" />
-        {Array.from({ length: 8 }, (_, i) => (
-          <g key={i} transform={'translate(' + (58 + i * 16) + ' ' + (78 + i * 1.85) + ')'}>
-            <path d={'M0 0h10v13L4 ' + (35 + 2 * i) + 'l-12 -3L0 13Z'} fill="#102e51" />
-            <path
-              d={'M-1 14h10l-4 ' + (16 + 2 * i) + ' 7 5 -31 1 10 -6Z'}
-              fill="#68add7"
-              opacity=".46"
-            />
-            <path d="M-1 -4 3 -7l11 1-4 3V0L-1 -1Z" />
-          </g>
-        ))}
-        <path d="M189 93 236 66v35l-39 33Z" />
-        <path d="m182 87 54-27v6l-47 27Z" />
-        <path d="M26 79V61l14-9 14 3v18l-13 4Z" />
-        <path d="M26 61 41 64l13-9M41 64v13" />
-        <path d="M29 64v7m4-6v6m4-6v7m6-6 9-6" />
-      </g>
-      <path d="M55 115q4-4 9 1 5-5 13 1t19 4q6-3 16 4t27 6q6-2 15 3t23 2" stroke="#639ec7" />
-    </svg>
-  )
+  return <span className="dam" aria-hidden="true" />
 }
 
 export function Part({ type }: { type: string }) {

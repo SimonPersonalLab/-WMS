@@ -26,12 +26,16 @@ import type { Snapshot } from '../../shared/contract'
 
 export function Ledger({
   view: v,
+  initialCategory,
+  initialTab,
   data,
   page,
   show,
   scope,
 }: {
   view: View
+  initialCategory: string
+  initialTab: string
   data: Snapshot
   page: Page
   show: Show
@@ -39,9 +43,11 @@ export function Ledger({
 }) {
   const home = page === 'ledger'
   const [query, search] = useState(''),
-    [category, categorize] = useState(''),
+    [category, categorize] = useState(
+      data.materials.some((m) => m.category === initialCategory) ? initialCategory : '',
+    ),
     [track, setTrack] = useState(''),
-    [tab, setTab] = useState('全部库存')
+    [tab, setTab] = useState(initialTab || '全部库存')
   const [idx, setIdx] = useState(0),
     [order, sort] = useState(0),
     [size, setSize] = useState(8)
@@ -50,7 +56,8 @@ export function Ledger({
     低库存: v.onsite.filter((r) => r.low),
     临近效期: v.onsite.filter((r) => r.soon),
   }
-  const active = groups[tab] || (home && custom[tab]) ? tab : Object.keys(groups)[0]
+  const active =
+    Object.hasOwn(groups, tab) || (home && Object.hasOwn(custom, tab)) ? tab : Object.keys(groups)[0]
   const rows = (groups[active] ?? custom[active]).filter(
     (r) =>
       matches(r, query) &&
@@ -126,7 +133,7 @@ export function Ledger({
           ))}
         </div>
       )}
-      {(page === 'alerts' || active === '低库存') &&
+      {((page === 'alerts' && active === '全部预警') || active === '低库存') &&
         v.missing.map((p) => (
           <p className="shortage" key={p.warehouse + p.sku}>
             {p.place}的{p.name}（{p.sku}）已无在库标签，可用量为 0，安全库存为 {p.minimum}

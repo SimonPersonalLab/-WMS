@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <clipPath id="rim"><circle cx="32" cy="32" r="31"/></clipPath>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#165197"/>
+      <stop offset=".52" stop-color="#77b4e4"/>
+      <stop offset="1" stop-color="#ffcca0"/>
+    </linearGradient>
+    <linearGradient id="river" x2="0" y2="1">
+      <stop stop-color="#12b6bd"/>
+      <stop offset="1" stop-color="#046392"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#rim)">
+    <path fill="url(#dusk)" d="M0 0h64v34H0z"/>
+    <circle cx="42.5" cy="18.5" r="9" fill="#ffbf71"/>
+    <path fill="#316dac" d="M0 26 14 16l12 8 8-5 8 7 13-9 9 6v16H0z"/>
+    <path fill="#062c60" d="m0 30 19-17 19 15 8-3 5 2 13-8v31H0z"/>
+    <path fill="#d6efff" d="m8 23 11-10 14 11-13-6 1 4-5-3z"/>
+    <path fill="#124f86" d="m10 34 54-7v25H10z"/>
+    <path fill="#ffce8d" d="M10 32.5 64 25v3l-54 7z"/>
+    <path fill="url(#river)" d="M0 43q16-4 32 1t32-1v21H0z"/>
+    <path fill="#fffaf0" d="M26 33q-2 8-13 13l8 2q9-6 10-16zm10-1Q33 43 24 48l8 1q7-5 9-18zm10-2Q44 42 35 49l9-2q6-7 7-17z"/>
+    <path fill="#062c60" d="M0 26q17 7 21 15L8 49l-8 3z"/>
+    <path fill="#ddfcff" d="M4 50q11-11 29-5 11 4 29-2-13 9-29 6-17-6-29 1zm12 6q8-6 17-3 6 2 14 0-6 5-16 3-8-2-15 0z"/>
+  </g>
+  <circle cx="32" cy="32" r="30.9" stroke="#fff2d9" stroke-width="2"/>
+</svg>

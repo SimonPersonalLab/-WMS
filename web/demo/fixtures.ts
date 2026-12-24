@@ -47,7 +47,7 @@ const lots: [number, number, number, number | null, Stock['state']?, string?][] 
   [9, 2, 1, null, 'issued'],
   [11, 1, 3, null, 'ready'],
   [12, 1, 24, 357],
-  [14, 2, 12, null, 'frozen'],
+  [14, 2, 12, null],
 ]
 function bin(w: number, i: number) {
   return 'ABC'[w - 1] + '-0' + (Math.floor(i / 3) + 1) + '-0' + ((i % 3) + 1)
